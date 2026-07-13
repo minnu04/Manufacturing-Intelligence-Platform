@@ -1,0 +1,1 @@
+Raw and processed datasets used in the analytics project are stored here.

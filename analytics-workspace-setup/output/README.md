@@ -1,1 +1,0 @@
-This folder stores generated reports, charts, and other analysis outputs.

@@ -1,0 +1,1 @@
+This folder stores the original source data before any cleaning or transformation.
