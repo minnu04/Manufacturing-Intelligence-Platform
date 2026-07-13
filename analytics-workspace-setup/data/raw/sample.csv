@@ -1,0 +1,7 @@
+machine_id,timestamp,temperature,vibration,status
+M_001,2026-07-13T10:00:00,75.2,1.2,Normal
+M_002,2026-07-13T10:05:00,82.1,2.8,Warning
+M_001,2026-07-13T10:10:00,76.0,1.3,Normal
+M_001,2026-07-13T10:00:00,75.2,1.2,Normal
+M_003,2026-07-13T10:15:00,90.5,4.5,Critical
+M_002,2026-07-13T10:05:00,82.1,2.8,Warning
