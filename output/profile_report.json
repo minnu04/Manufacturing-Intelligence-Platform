@@ -1,5 +1,5 @@
 {
-  "dataset": "quality_test.csv",
+  "dataset": "data/raw/quality_test.csv",
   "record_count": 5,
   "column_count": 5,
   "nulls_and_duplicates": {
@@ -17,93 +17,70 @@
       "amount": 20.0,
       "status": 0.0
     },
-    "duplicate_count": 0,
+    "exact_duplicate_count": 0,
     "duplicate_percentage": 0.0
   },
   "numerical_stats": {
-    "customer_id": {
-      "min": 1.0,
-      "max": 5.0,
-      "mean": 3.0,
-      "median": 3.0,
-      "std": 1.5811388300841898,
-      "null_count": 0.0
+    "min": {
+      "customer_id": 1.0,
+      "amount": 100.0
     },
-    "amount": {
-      "min": 100.0,
-      "max": 500.0,
-      "mean": 237.5,
-      "median": 175.0,
-      "std": 188.74586088176875,
-      "null_count": 1.0
+    "max": {
+      "customer_id": 5.0,
+      "amount": 500.0
+    },
+    "mean": {
+      "customer_id": 3.0,
+      "amount": 237.5
+    },
+    "median": {
+      "customer_id": 3.0,
+      "amount": 175.0
+    },
+    "std": {
+      "customer_id": 1.58,
+      "amount": 188.75
+    },
+    "null_count": {
+      "customer_id": 0.0,
+      "amount": 1.0
     }
   },
   "categorical_stats": {
     "name": {
       "unique_count": 3,
-      "top_values": [
-        {
-          "value": "Alice",
-          "count": 2
-        },
-        {
-          "value": "Bob",
-          "count": 1
-        },
-        {
-          "value": "Diana",
-          "count": 1
-        }
-      ],
+      "top_values": {
+        "Alice": 2,
+        "Bob": 1,
+        "Diana": 1
+      },
       "null_count": 1
     },
     "email": {
       "unique_count": 2,
-      "top_values": [
-        {
-          "value": "alice@example.com",
-          "count": 2
-        },
-        {
-          "value": "charlie@example.com",
-          "count": 1
-        }
-      ],
+      "top_values": {
+        "alice@example.com": 2,
+        "charlie@example.com": 1
+      },
       "null_count": 2
     },
     "status": {
       "unique_count": 3,
-      "top_values": [
-        {
-          "value": "active",
-          "count": 3
-        },
-        {
-          "value": "inactive",
-          "count": 1
-        },
-        {
-          "value": "-50",
-          "count": 1
-        }
-      ],
+      "top_values": {
+        "active": 3,
+        "inactive": 1,
+        "-50": 1
+      },
       "null_count": 0
     }
   },
   "quality_issues": [
     {
-      "type": "high_null_percentage",
+      "type": "High nulls",
       "column": "email",
-      "severity": "medium",
-      "value": 40.0,
-      "recommendation": "Investigate source data collection for 'email'. Consider data imputation, defaults, or validation rules."
-    },
-    {
-      "type": "invalid_negative_value_non_amount",
-      "column": "status",
-      "severity": "high",
-      "value": -50.0,
-      "recommendation": "Verify if there is a column shift in row entries. In row 5, '-50' appears in status, suggesting a format mismatch."
+      "severity": "HIGH",
+      "value": "40.0% missing",
+      "recommendation": "Consider imputation or column exclusion"
     }
   ]
 }
