@@ -1,0 +1,4 @@
+machine_id,date,uptime_hours,status
+M001,2025-07-01,23.5,Running
+M002,2025-07-01,20.8,Maintenance
+M003,2025-07-01,22.4,Running
