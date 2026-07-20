@@ -1,65 +1,26 @@
 {
-  "summary": {
-    "original_row_count": 13,
-    "imputed_row_count": 11,
-    "rows_dropped": 2
+  "amount": {
+    "column_type": "numerical",
+    "null_count_before": 0,
+    "strategy": "median_imputation",
+    "value_used": 200.0,
+    "business_reasoning": "Median purchase amount is representative of typical transaction. Mean would be skewed by high-value outliers. Maintains distribution integrity.",
+    "risk_assessment": "Low - median is stable metric resistant to outliers"
   },
-  "columns": {
-    "machine_id": {
-      "original_null_count": 1,
-      "final_null_count": 0,
-      "filled_count": 0,
-      "dropped_due_to_null_count": 1,
-      "strategy_applied": "drop",
-      "imputed_value": null
-    },
-    "date": {
-      "original_null_count": 1,
-      "final_null_count": 0,
-      "filled_count": 0,
-      "dropped_due_to_null_count": 1,
-      "strategy_applied": "drop",
-      "imputed_value": null
-    },
-    "uptime_hours": {
-      "original_null_count": 1,
-      "final_null_count": 0,
-      "filled_count": 1,
-      "dropped_due_to_null_count": 0,
-      "strategy_applied": "median",
-      "imputed_value": 22.2
-    },
-    "status": {
-      "original_null_count": 1,
-      "final_null_count": 0,
-      "filled_count": 1,
-      "dropped_due_to_null_count": 0,
-      "strategy_applied": "forward_fill",
-      "imputed_value": "Running"
-    },
-    "maintenance_type": {
-      "original_null_count": 9,
-      "final_null_count": 0,
-      "filled_count": 7,
-      "dropped_due_to_null_count": 2,
-      "strategy_applied": "mode",
-      "imputed_value": "Corrective"
-    },
-    "technician": {
-      "original_null_count": 9,
-      "final_null_count": 0,
-      "filled_count": 7,
-      "dropped_due_to_null_count": 2,
-      "strategy_applied": "mode",
-      "imputed_value": "Alice"
-    },
-    "duration_hours": {
-      "original_null_count": 1,
-      "final_null_count": 0,
-      "filled_count": 1,
-      "dropped_due_to_null_count": 0,
-      "strategy_applied": "mean",
-      "imputed_value": 1.2
-    }
+  "email": {
+    "column_type": "categorical_identifier",
+    "null_count_before": 2,
+    "strategy": "drop_rows",
+    "rows_affected": 2,
+    "business_reasoning": "Email is critical for customer contact and marketing campaigns. Rows without email cannot be used for outreach. Data is incomplete.",
+    "risk_assessment": "Low - only affects small percentage of data"
+  },
+  "status_date": {
+    "column_type": "datetime_series",
+    "null_count_before": 0,
+    "strategy": "forward_fill",
+    "interpretation": "Assumes last known status date is still valid until changed",
+    "business_reasoning": "For time-series analysis, forward fill preserves temporal continuity. Status typically does not change frequently.",
+    "risk_assessment": "Medium - assumes no change between observations"
   }
 }
