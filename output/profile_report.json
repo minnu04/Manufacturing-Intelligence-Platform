@@ -1,0 +1,109 @@
+{
+  "dataset": "quality_test.csv",
+  "record_count": 5,
+  "column_count": 5,
+  "nulls_and_duplicates": {
+    "null_counts": {
+      "customer_id": 0,
+      "name": 1,
+      "email": 2,
+      "amount": 1,
+      "status": 0
+    },
+    "null_percentages": {
+      "customer_id": 0.0,
+      "name": 20.0,
+      "email": 40.0,
+      "amount": 20.0,
+      "status": 0.0
+    },
+    "duplicate_count": 0,
+    "duplicate_percentage": 0.0
+  },
+  "numerical_stats": {
+    "customer_id": {
+      "min": 1.0,
+      "max": 5.0,
+      "mean": 3.0,
+      "median": 3.0,
+      "std": 1.5811388300841898,
+      "null_count": 0.0
+    },
+    "amount": {
+      "min": 100.0,
+      "max": 500.0,
+      "mean": 237.5,
+      "median": 175.0,
+      "std": 188.74586088176875,
+      "null_count": 1.0
+    }
+  },
+  "categorical_stats": {
+    "name": {
+      "unique_count": 3,
+      "top_values": [
+        {
+          "value": "Alice",
+          "count": 2
+        },
+        {
+          "value": "Bob",
+          "count": 1
+        },
+        {
+          "value": "Diana",
+          "count": 1
+        }
+      ],
+      "null_count": 1
+    },
+    "email": {
+      "unique_count": 2,
+      "top_values": [
+        {
+          "value": "alice@example.com",
+          "count": 2
+        },
+        {
+          "value": "charlie@example.com",
+          "count": 1
+        }
+      ],
+      "null_count": 2
+    },
+    "status": {
+      "unique_count": 3,
+      "top_values": [
+        {
+          "value": "active",
+          "count": 3
+        },
+        {
+          "value": "inactive",
+          "count": 1
+        },
+        {
+          "value": "-50",
+          "count": 1
+        }
+      ],
+      "null_count": 0
+    }
+  },
+  "quality_issues": [
+    {
+      "type": "high_null_percentage",
+      "column": "email",
+      "severity": "medium",
+      "value": 40.0,
+      "recommendation": "Investigate source data collection for 'email'. Consider data imputation, defaults, or validation rules."
+    },
+    {
+      "type": "invalid_negative_value_non_amount",
+      "column": "status",
+      "severity": "high",
+      "value": -50.0,
+      "recommendation": "Verify if there is a column shift in row entries. In row 5, '-50' appears in status, suggesting a format mismatch."
+    }
+  ]
+}
