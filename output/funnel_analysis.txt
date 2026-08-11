@@ -1,0 +1,68 @@
+============================================================
+USER SIGN-UP FUNNEL ANALYSIS & DROP-OFF REPORT
+Manufacturing Intelligence Platform (MIP)
+============================================================
+
+1. FUNNEL STAGE USER COUNTS
+- Sign Up             : 10,000 users
+- Email Entered       : 8,500 users
+- Password Created    : 7,200 users
+- Email Verified      : 4,320 users
+- Payment Added       : 1,728 users
+- First Purchase      : 1,210 users
+
+2. CONSECUTIVE STAGE TRANSITIONS
+Transition Stage                              | Prev Users | Curr Users | Users Lost | Drop-Off % | Completion %
+-----------------------------------------------------------------------------------------------------------
+Sign Up -> Email Entered                      | 10,000     | 8,500      | 1,500      | 15.00     % | 85.00     %
+Email Entered -> Password Created             | 8,500      | 7,200      | 1,300      | 15.29     % | 84.71     %
+Password Created -> Email Verified            | 7,200      | 4,320      | 2,880      | 40.00     % | 60.00     %
+Email Verified -> Payment Added               | 4,320      | 1,728      | 2,592      | 60.00     % | 40.00     %
+Payment Added -> First Purchase               | 1,728      | 1,210      | 518        | 29.98     % | 70.02     %
+
+3. BUSINESS REVENUE IMPACT ANALYSIS (LTV = $100/Customer)
+- Expected Revenue Loss represents the downstream likelihood of a user at that
+  stage converting to final purchase, multiplying the user loss by that likelihood.
+- Maximum Revenue Loss represents the absolute upper bound (if 100% converted).
+
+Transition Stage                              | Users Lost | Downstream % | Expected Loss ($)  | Max Loss ($) | Rank 
+--------------------------------------------------------------------------------------------------------------
+Email Verified -> Payment Added               | 2,592      | 70.02       % | $181,500.00       | $259,200.00  | 1    
+Password Created -> Email Verified            | 2,880      | 28.01       % | $80,666.67        | $288,000.00  | 2    
+Payment Added -> First Purchase               | 518        | 100.00      % | $51,800.00        | $51,800.00   | 3    
+Email Entered -> Password Created             | 1,300      | 16.81       % | $21,847.22        | $130,000.00  | 4    
+Sign Up -> Email Entered                      | 1,500      | 14.24       % | $21,352.94        | $150,000.00  | 5    
+
+4. HIGHEST-PRIORITY BOTTLENECK ANALYSIS
+- Target Funnel Transition: Email Verified -> Payment Added
+- Users Lost at Stage      : 2,592
+- Baseline Completion Rate : 40.0% (Drop-off Rate: 60.00%)
+- Downstream Purchase Prob : 70.02%
+- Expected Revenue Loss    : $181,500.00 (Max Loss: $259,200.00)
+
+5. ROOT CAUSES & STRATEGIC RECOMMENDATIONS
+- Observed Friction: A drop-off of 60.00% indicates high friction at this step.
+- Potential Root Causes:
+  * For "Password Created -> Email Verified" (40% drop-off): Verification emails are hitting spam/junk folders,
+    the verification link template is poorly designed, or verification takes too long to arrive.
+  * For "Email Verified -> Payment Added" (60% drop-off): Forcing credit card registration before users can explore
+    the platform, lack of regional payment options, or trust/security concerns regarding financial logging.
+- Recommended Action:
+  * Optimize Verification Flow: Use double opt-in validation systems, ensure clean transactional email IP reputability,
+    and add helper text on the dashboard instructing users to check spam/junk folders.
+  * Adjust Payment Gateways: Delay credit card verification by implementing a 7-day free trial sandbox, allowing
+    users to interact with sample data dashboards before entering credit card information.
+- Measurable Success Criteria: Reduce drop-off rate at the bottleneck by at least 15% absolute over the next 30 days.
+
+6. OPTIMIZATION SIMULATION (10% COMPLETION RATE IMPROVEMENT)
+If we optimize the Email Verified -> Payment Added stage's completion rate by 10% (from 40.0%):
+
+[A. Absolute Improvement (+10.0% absolute increase to 50.0%) ]
+- New Expected Total Purchases: 1512.5 users (Baseline: 1210)
+- Additional Purchases Generated: +302.5 customers
+- Expected Revenue Expansion   : +$30,250.00
+
+[B. Relative Improvement (+10.0% relative increase to 44.0%) ]
+- New Expected Total Purchases: 1331.0 users (Baseline: 1210)
+- Additional Purchases Generated: +121.0 customers
+- Expected Revenue Expansion   : +$12,100.00

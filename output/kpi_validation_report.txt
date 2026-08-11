@@ -1,0 +1,19 @@
+======================================================================
+MIP KPI TARGET VALIDATION REPORT
+======================================================================
+KPI                    | Actual       | Target Min   | Target Max   | Status
+----------------------------------------------------------------------
+mau                    | 1,165        | 1,000.0      | 1,500.0      | PASS  
+revenue_per_customer   | $250.00      | $200.00      | $300.00      | PASS  
+churn_rate             | 5.00%        | 2.00%        | 4.50%        | ALERT 
+payment_success_rate   | 92.00%       | 95.00%       | 99.90%       | ALERT 
+cac                    | $50.00       | $40.00       | $60.00       | PASS  
+----------------------------------------------------------------------
+
+FAILED/ALERT KPIS:
+churn_rate, payment_success_rate
+
+OPERATIONAL INTERPRETATION:
+- Churn Rate is ALERT (5.00% vs target max 4.50%) due to high startup churn.
+- Payment Success Rate is ALERT (92.00% vs target min 95.00%) pointing to gateway issues.
+- All other metrics are within their healthy target ranges.
