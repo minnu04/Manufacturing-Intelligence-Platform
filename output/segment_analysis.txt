@@ -1,0 +1,91 @@
+============================================================
+BEHAVIOURAL SEGMENTATION & USER DYNAMICS REPORT
+Manufacturing Intelligence Platform (MIP)
+============================================================
+
+1. SEGMENT METRICS & RANKING SUMMARY
+                      LTV  LTV Rank Churn Rate  Churn Rank  Avg Tickets Avg Retention (Days)  Customer Count
+customer_type                                                                                               
+Academic          $871.90         4     16.67%           3          0.7           457.3 days               6
+Enterprise     $51,154.43         1      1.25%           1          3.4           588.0 days              80
+SMB            $14,669.30         2     16.00%           2          7.0           333.7 days             250
+Startup         $4,188.38         3     32.89%           4         10.8           191.3 days             447
+
+2. TOP & BOTTOM PERFORMER ANALYSIS
+- Highest Lifetime Value (LTV) Segment: Enterprise
+  * Average LTV: $51,154.43
+  * Business Significance: This is the high-value core asset of the platform.
+    Enterprise accounts represent the highest financial contribution and must be
+    retained at all costs.
+- Highest Churn Segment: Startup
+  * Churn Rate: 32.89%
+  * Business Significance: Signals an operational onboarding failure or value gap.
+    Startups are leaving the platform rapidly, which indicates they are not
+    extracting immediate value or find the pricing model unsustainable.
+- Best Customer Retention Segment: Enterprise
+  * Average Retention: 588.0 days
+  * Business Significance: Enterprise accounts show deep system integration and
+    highly successful operational lock-in. Their long retention offsets the cost
+    of high-touch customer success resources.
+- Lowest Lifetime Value Segment: Academic
+  * Average LTV: $871.90
+  * Business Significance: Academic accounts represent the lowest financial density.
+    However, their churn rate (16.67%) is moderate and they
+    show steady retention (457.3 days), serving as an educational
+    and branding sandbox.
+
+3. SAMPLE SIZE WARNING (CAUTIONARY ANALYSIS)
+- WARNING: There is a critical difference in the sample sizes across segments:
+  * Startup: N = 447.0
+  * SMB: N = 250.0
+  * Enterprise: N = 80.0
+  * Academic: N = 6.0 (CRITICALLY SMALL)
+- Statistical Reliability: We have extremely high statistical confidence in the Startup and
+  SMB segments because of their large sample sizes. However, we cannot trust the Academic
+  segment's metrics (457.3 days retention, 16.67% churn)
+  with the same confidence. A single Academic customer churning or staying longer will cause
+  massive swings in these averages, making the metrics highly volatile. Strategic investments
+  must NOT be based on the Academic segment metrics without gathering more data.
+
+4. ACTIONABILITY FRAMEWORK
+We only trigger dedicated operational or code-level interventions when segment differences
+are both statistically robust and commercially meaningful:
+- High Actionability: The difference in LTV between Enterprise ($51,154.43) and
+  SMB ($14,669.30) is over $37,000, and both segments have substantial sample
+  sizes (N=80 and N=250). This difference is highly actionable, justifying tailored support models.
+- Low Actionability: Academic has a lower churn rate (16.67%) than SMB
+  (16.00%), but because Academic has only 6 customers, this difference
+  is not actionable. It is likely driven by random noise rather than systemic behavior.
+
+5. BUSINESS-FACING STRATEGIC PLANS FOR EACH SEGMENT
+
+- ENTERPRISE (Observed Churn: 1.25%, Avg Retention: 588.0 days, Avg LTV: $51,154.43):
+  Behavior: High-value, highly loyal, and low-touch in terms of tickets per dollar spent.
+  Implication: Deep operational lock-in and high satisfaction.
+  Recommended Action: Establish a Dedicated Technical Account Manager (TAM) program and coordinate
+  quarterly business reviews to proactively identify expansion opportunities and lock in multi-year renewals.
+
+- SMB (Observed Churn: 16.00%, Avg Retention: 333.7 days, Avg LTV: $14,669.30):
+  Behavior: Moderate lifetime value with a concerning churn rate of 16.00% and moderate support volume (7.0 tickets/cust).
+  Implication: Potential friction in scaling operations or customer service fatigue.
+  Recommended Action: Implement a targeted automated onboarding email campaign and offer mid-tier
+  priority support ticketing to resolve implementation issues before they lead to churn.
+
+- STARTUP (Observed Churn: 32.89%, Avg Retention: 191.3 days, Avg LTV: $4,188.38):
+  Behavior: Low LTV, extremely high churn (32.89%), and high support ticket volume (10.8 tickets/cust).
+  Implication: Onboarding friction and pricing sensitivity. Startups are consuming significant support
+  resources relative to their financial value and leaving the platform quickly.
+  Recommended Action: Build a comprehensive, self-service developer portal and interactive setup wizards.
+  This redirects high support ticket volumes to self-help resources and improves early product onboarding.
+
+- ACADEMIC (Observed Churn: 16.67%, Avg Retention: 457.3 days, Avg LTV: $871.90):
+  Behavior: Negligible lifetime value, moderate churn, and exceptionally low support tickets (0.7 tickets/cust).
+  Implication: Low administrative burden, but offers virtually no direct revenue generation.
+  Recommended Action: Keep this segment strictly on a self-service, free-tier or low-cost automated plan.
+  Provide zero high-touch support resources, treating the segment purely as an educational branding channel.
+
+6. OVERALL SEGMENT STRATEGY SUMMARY
+MIP should redirect high-touch engineering and customer success efforts toward protecting the Enterprise
+base (LTV Rank 1), while deploying self-service onboarding flows and documentation to handle the high-volume,
+high-support Startup segment. SMBs require standard priority support and systematic reach-outs at 90-day intervals.
+Academic remains a branding channel with no dedicated human resource allocations.

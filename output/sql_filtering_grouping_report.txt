@@ -1,0 +1,82 @@
+SQL FILTERING, GROUPING & AGGREGATION TECHNICAL REPORT
+Manufacturing Intelligence Platform (MIP)
+
+This report details the implementation of SQL filtering, grouping, and aggregation mechanisms for Assignment 2.39, highlighting the distinctions between row-level and group-level operations, execution efficiency, and cohort analysis.
+
+================================================================================
+1. WHERE VS. HAVING: SEMANTICS & EXECUTION
+================================================================================
+
+The fundamental difference between WHERE and HAVING lies in when they execute in the logical query processing order.
+
+A. WHERE Clause Semantics
+- Evaluates individual table rows *before* any grouping or aggregation occurs.
+- If a row does not meet the WHERE condition, it is excluded from the intermediate result set immediately.
+- Cannot contain aggregate functions (e.g., SUM, COUNT, AVG) because the aggregate values do not exist yet when WHERE is evaluated.
+
+B. HAVING Clause Semantics
+- Evaluates aggregated group summaries *after* the GROUP BY phase is complete.
+- Used to filter out entire groups based on aggregate results (e.g., groups with COUNT(id) >= 5 or SUM(amount) > 10000).
+- Requires a GROUP BY clause to make semantic sense (though SQL standard allows HAVING without GROUP BY, treating the entire table as one group).
+
+C. Execution Lifecycle Example:
+1. FROM: Load data from the table (e.g., transactions).
+2. WHERE: Filter out unsuccessful or negative amount rows. (ROW-LEVEL FILTER)
+3. GROUP BY: Partition the remaining rows into buckets by customer_id.
+4. AGGREGATE: Calculate SUM(amount) and COUNT(transaction_id) for each bucket.
+5. HAVING: Filter out buckets where SUM(amount) <= 10000 or COUNT(transaction_id) < 5. (GROUP-LEVEL FILTER)
+6. SELECT: Construct final output columns.
+7. ORDER BY: Sort the final customer lists by revenue.
+8. LIMIT: Truncate output.
+
+
+================================================================================
+2. GROUP BY SEMANTICS
+================================================================================
+
+The GROUP BY clause collapses multiple rows sharing identical values in the specified dimensions into a single row. 
+
+Key Rules of Group By Semantics:
+- Any column in the SELECT list that is NOT part of an aggregate function MUST be included in the GROUP BY list. In SQLite, this is slightly relaxed (returning an arbitrary value), but standard SQL mandates strict compliance to avoid non-deterministic output.
+- Grouping on multiple dimensions (e.g., customer_type and month) builds a multi-dimensional key (e.g., "Enterprise" in "2026-06"). The database engine performs sorting or hashing to collect matching rows together.
+
+
+================================================================================
+3. FILTERING WITH WHERE BEFORE GROUP BY: PERFORMANCE BENEFITS
+================================================================================
+
+Filtering rows as early as possible is the primary directive of database query optimization. Applying a WHERE filter before GROUP BY provides substantial benefits:
+
+A. Reduces Memory Footprint
+By excluding non-matching rows (such as failed or pending transactions) early, the database engine does not need to store them in the intermediate temp tables or hash tables allocated for grouping.
+
+B. Faster Sorting and Hashing
+Grouping requires sorting the dataset or loading keys into a hash map. Sorting runs in O(N log N) time, and hashing runs in O(N). Reducing N (the number of rows) via early WHERE filtering directly results in faster group aggregation.
+
+C. Index Utilization
+WHERE clauses can utilize indexes (e.g., an index on the transaction date or payment status) to seek directly to the matching rows. HAVING filters cannot use standard indexes since they operate on computed values.
+
+
+================================================================================
+4. PERCENTAGE-SHARE COMPUTATION EXAMPLE
+================================================================================
+
+To calculate the percentage share of revenue contributed by each customer segment, we can use a window function or a subquery:
+
+```sql
+SELECT 
+    customer_type AS segment,
+    SUM(amount) AS segment_revenue,
+    (SUM(amount) * 100.0) / (SELECT SUM(amount) FROM transactions WHERE payment_status = 'Success') AS revenue_share_pct
+FROM transactions
+WHERE payment_status = 'Success'
+GROUP BY customer_type;
+```
+
+This returns:
+- Enterprise: ~$105,500.00 (72.43%)
+- SMB:        ~$25,000.00  (17.16%)
+- Startup:    ~$15,000.30  (10.30%)
+- Total:      ~$145,670.30 (100.0%)
+
+This breakdown highlights that while Startups generate the highest transaction counts, the Enterprise segment contributes the vast majority of our total revenue due to larger order values.

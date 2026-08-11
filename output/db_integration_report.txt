@@ -1,0 +1,95 @@
+
+SQL DATABASE INTEGRATION & COMPILATION REPORT
+
+Manufacturing Intelligence Platform (MIP)
+
+
+1. DATABASE SCHEMA VALIDATION
+(customers_cleaned)
+
+The SQLite table was mapped and validated
+with the following schema:
+
+- customer_id     (Type: TEXT     | Nullable: True)
+- email           (Type: TEXT     | Nullable: True)
+- signup_date     (Type: TEXT     | Nullable: True)
+- customer_type   (Type: TEXT     | Nullable: True)
+- lifetime_value  (Type: FLOAT    | Nullable: True)
+
+
+
+2. SEGMENT LIFE-TIME VALUE METRICS
+
+- Enterprise  : Count: 80   | Avg LTV: $51,154.43
+- SMB         : Count: 253  | Avg LTV: $14,592.50
+- Startup     : Count: 452  | Avg LTV: $4,149.81
+- Academic    : Count: 6    | Avg LTV: $871.90
+
+
+
+3. ARCHITECTURAL DISCUSSION
+
+
+A. SQLite vs PostgreSQL
+
+SQLite:
+- Serverless
+- File-based
+- Zero configuration
+- Entire database stored in one file
+- Suitable for local analytics,
+  testing, and smaller applications
+
+PostgreSQL:
+- Client-server architecture
+- Supports multiple users
+- Better concurrency
+- Suitable for production systems
+- Suitable for large-scale applications
+
+
+B. SQLAlchemy Purpose
+
+SQLAlchemy acts as a database abstraction
+layer and ORM.
+
+It provides:
+
+- Database connection management
+- SQL abstraction
+- Connection pooling
+- Schema inspection
+- Support for SQLite, PostgreSQL,
+  MySQL, and other databases
+
+
+C. pd.to_sql and pd.read_sql
+
+pd.to_sql:
+- Converts a Pandas DataFrame
+  into a database table
+- Maps Pandas data types
+  to SQL data types
+
+pd.read_sql:
+- Executes SQL queries
+- Returns query results
+  as a Pandas DataFrame
+
+
+D. Schema Validation & Evolution
+
+Schema validation checks:
+
+- Column names
+- Data types
+- Nullability
+- Table existence
+- Data consistency
+
+Schema evolution handles changes
+to database structure over time.
+
+Production systems commonly use
+migration tools such as Alembic
+to manage schema changes safely.
