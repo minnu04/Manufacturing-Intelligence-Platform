@@ -1,0 +1,27 @@
+
+JOIN STRATEGY DOCUMENTATION
+
+Table: customers (1000 rows, PK: customer_id)
+Table: orders (5000 rows, FK: customer_id)
+Table: order_items (8000 rows, FK: order_id)
+Table: products (500 rows, PK: product_id)
+
+Decision 1: customers LEFT JOIN orders
+- Purpose: Get all customers with their order history
+- Row count change: 1000 → 5050 (one row per order, keeping unmatched customers)
+- Unmatched: 100 customers have no orders (retained due to LEFT)
+- Business use: Customer lifetime value, segmentation
+
+Decision 2: orders LEFT JOIN order_items  
+- Purpose: Detailed line-item view
+- Row count change: 5000 → 8000 (some orders have multiple items)
+- Unmatched: None (all orders have at least one item)
+- Business use: Product revenue, inventory analysis
+
+Decision 3: Full 3-table join (plus products)
+- Purpose: Complete order context with product details
+- Row count: 5000 → 8000 (base orders multiplied by items)
+- Risk: Be careful not to double-count when aggregating revenue at the customer/order level.
+- Solution: Aggregate at order level, not at result set line-item level.
+
+Validation: Row counts match expected, no orphaned records, no duplication.
