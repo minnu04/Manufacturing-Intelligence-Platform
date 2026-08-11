@@ -1,0 +1,12 @@
+machine_id,date,uptime_hours,status,maintenance_type,technician,duration_hours
+M001,2025-07-01,23.5,Running,Corrective,Alice,0.0
+M001,2025-07-02,22.2,Running,Corrective,Alice,0.0
+M001,2025-07-03,22.0,Running,Corrective,Alice,0.0
+M001,2025-07-04,18.5,Maintenance,Preventive,Alice,2.0
+M001,2025-07-05,24.0,Running,Corrective,Alice,0.0
+M002,2025-07-01,20.8,Maintenance,Corrective,Alice,5.0
+M002,2025-07-02,22.4,Running,Corrective,Alice,1.2
+M002,2025-07-03,21.5,Running,Corrective,Alice,0.0
+M003,2025-07-01,22.4,Running,Corrective,Alice,0.0
+M003,2025-07-03,22.4,Running,Inspection,David,1.0
+M003,2025-07-04,16.2,Down,Corrective,David,4.0
