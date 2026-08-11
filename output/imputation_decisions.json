@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "original_row_count": 13,
+    "imputed_row_count": 11,
+    "rows_dropped": 2
+  },
+  "columns": {
+    "machine_id": {
+      "original_null_count": 1,
+      "final_null_count": 0,
+      "filled_count": 0,
+      "dropped_due_to_null_count": 1,
+      "strategy_applied": "drop",
+      "imputed_value": null
+    },
+    "date": {
+      "original_null_count": 1,
+      "final_null_count": 0,
+      "filled_count": 0,
+      "dropped_due_to_null_count": 1,
+      "strategy_applied": "drop",
+      "imputed_value": null
+    },
+    "uptime_hours": {
+      "original_null_count": 1,
+      "final_null_count": 0,
+      "filled_count": 1,
+      "dropped_due_to_null_count": 0,
+      "strategy_applied": "median",
+      "imputed_value": 22.2
+    },
+    "status": {
+      "original_null_count": 1,
+      "final_null_count": 0,
+      "filled_count": 1,
+      "dropped_due_to_null_count": 0,
+      "strategy_applied": "forward_fill",
+      "imputed_value": "Running"
+    },
+    "maintenance_type": {
+      "original_null_count": 9,
+      "final_null_count": 0,
+      "filled_count": 7,
+      "dropped_due_to_null_count": 2,
+      "strategy_applied": "mode",
+      "imputed_value": "Corrective"
+    },
+    "technician": {
+      "original_null_count": 9,
+      "final_null_count": 0,
+      "filled_count": 7,
+      "dropped_due_to_null_count": 2,
+      "strategy_applied": "mode",
+      "imputed_value": "Alice"
+    },
+    "duration_hours": {
+      "original_null_count": 1,
+      "final_null_count": 0,
+      "filled_count": 1,
+      "dropped_due_to_null_count": 0,
+      "strategy_applied": "mean",
+      "imputed_value": 1.2
+    }
+  }
+}
