@@ -1,0 +1,46 @@
+======================================================================
+MIP ANOMALY DETECTION & RISK AUDIT REPORT
+======================================================================
+
+1. EXECUTIVE SUMMARY
+- Total Detected Alerts: 10
+  * CRITICAL Severity : 3
+  * HIGH Severity     : 6
+  * MEDIUM Severity   : 1
+  * LOW Severity      : 0
+
+- Purpose: Monitors key business metrics (Revenue, Transaction Counts, Signup Rates)
+  using static thresholds and 30-day lookback statistical standard deviations.
+
+2. DETECTED ALERTS AUDIT LOG
+Date         | Metric               | Value        | Expected Range               | Z-Score  | Severity   | Status
+-----------------------------------------------------------------------------------------------------------
+2026-06-01   | revenue              | 11,852.28    | [7,988.23, 11,562.25]        | 2.32     | HIGH       | OPEN  
+2026-06-06   | signup_rate          | 6.87%        | [3.13%, 6.48%]               | 2.46     | HIGH       | OPEN  
+2026-06-10   | revenue              | 25,000.00    | [7,710.56, 11,407.70]        | 16.71    | CRITICAL   | OPEN  
+2026-06-15   | transaction_count    | 140.00       | [166.40, 226.00]             | -3.77    | CRITICAL   | OPEN  
+2026-06-16   | transaction_count    | 237.00       | [158.41, 228.92]             | 2.46     | HIGH       | OPEN  
+2026-06-17   | signup_rate          | 6.90%        | [3.31%, 6.87%]               | 2.04     | HIGH       | OPEN  
+2026-06-20   | signup_rate          | 2.50%        | [3.30%, 6.98%]               | -2.87    | HIGH       | OPEN  
+2026-06-23   | transaction_count    | 249.00       | [157.85, 230.61]             | 3.01     | CRITICAL   | OPEN  
+2026-06-25   | revenue              | 4,500.00     | [4,427.86, 16,104.16]        | -1.98    | MEDIUM     | OPEN  
+2026-06-29   | signup_rate          | 7.72%        | [3.26%, 7.03%]               | 2.73     | HIGH       | OPEN  
+
+
+3. DETAILED ANOMALY FINDINGS
+- 2026-06-10 (Revenue): Revenue spiked to $25,000.00 (Severity: CRITICAL | Z-Score: 16.71). Violates static max limit ($20,000.00) and historical deviation bounds.
+- 2026-06-15 (Transaction Count): Transaction count dropped to 140 (Severity: CRITICAL | Z-Score: -3.77). While inside static limits (100-300), this represents a highly abnormal statistical deviation.
+- 2026-06-20 (Signup Rate): Signup rate dropped to 2.50% (Severity: HIGH | Z-Score: -2.87). Violates static min limit (3.00%) and is statistically abnormal.
+- 2026-06-25 (Revenue): Revenue dropped to $4,500.00 (Severity: MEDIUM | Z-Score: -1.98). Violates static min limit ($5,000.00) and statistical bounds.
+
+4. BUSINESS INTERPRETATION & RISKS
+- The 2026-06-10 revenue spike indicates a potential contract billing duplication or large customer onboarding.
+- The 2026-06-15 transaction count drop is critical because it processed normally in static bounds but is highly anomalous historically, indicating silent failures.
+- The 2026-06-20 signup drop points to potential marketing campaign exhaustion or signup page DNS latency.
+- The 2026-06-25 revenue drop suggests payment processing gateway blackouts or bulk customer contract deactivations.
+
+5. RECOMMENDED ACTIONS
+- Action 1: Investigate transaction database logs for 2026-06-10 to confirm whether the $25,000.00 revenue spike is a duplicate charge or a valid transaction.
+- Action 2: Audit database connectivity logs for 2026-06-15 to identify why transaction counts fell programmatically despite remaining within static boundaries.
+- Action 3: Review frontend error logs and DNS analytics for 2026-06-20 to verify if signup latency caused user sign-up page bounces.
+- Action 4: Interface with billing providers to verify if the 2026-06-25 revenue drop was caused by payment processor downtime.
