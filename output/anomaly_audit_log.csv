@@ -1,0 +1,11 @@
+timestamp,anomaly_date,metric,value,expected_range,z_score,severity,investigation_status,detection_method
+2026-08-11 21:06:40,2026-06-01,revenue,11852.28,"[7,988.23, 11,562.25]",2.32,HIGH,OPEN,Statistical
+2026-08-11 21:06:40,2026-06-06,signup_rate,0.0687,"[3.13%, 6.48%]",2.46,HIGH,OPEN,Statistical
+2026-08-11 21:06:40,2026-06-10,revenue,25000.0,"[7,710.56, 11,407.70]",16.71,CRITICAL,OPEN,Both
+2026-08-11 21:06:40,2026-06-15,transaction_count,140.0,"[166.40, 226.00]",-3.77,CRITICAL,OPEN,Statistical
+2026-08-11 21:06:40,2026-06-16,transaction_count,237.0,"[158.41, 228.92]",2.46,HIGH,OPEN,Statistical
+2026-08-11 21:06:40,2026-06-17,signup_rate,0.069,"[3.31%, 6.87%]",2.04,HIGH,OPEN,Statistical
+2026-08-11 21:06:40,2026-06-20,signup_rate,0.025,"[3.30%, 6.98%]",-2.87,HIGH,OPEN,Both
+2026-08-11 21:06:40,2026-06-23,transaction_count,249.0,"[157.85, 230.61]",3.01,CRITICAL,OPEN,Statistical
+2026-08-11 21:06:40,2026-06-25,revenue,4500.0,"[4,427.86, 16,104.16]",-1.98,MEDIUM,OPEN,Threshold
+2026-08-11 21:06:40,2026-06-29,signup_rate,0.0772,"[3.26%, 7.03%]",2.73,HIGH,OPEN,Both

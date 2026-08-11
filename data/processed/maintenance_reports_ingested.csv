@@ -1,0 +1,4 @@
+machine_id,maintenance_type,technician,duration_hours,status
+M001,Preventive,John,2,Completed
+M002,Corrective,Alice,5,In Progress
+M003,Inspection,David,1,Completed

@@ -1,0 +1,23 @@
+[
+  {
+    "machine_id":"M001",
+    "maintenance_type":"Preventive",
+    "technician":"John",
+    "duration_hours":2,
+    "status":"Completed"
+  },
+  {
+    "machine_id":"M002",
+    "maintenance_type":"Corrective",
+    "technician":"Alice",
+    "duration_hours":5,
+    "status":"In Progress"
+  },
+  {
+    "machine_id":"M003",
+    "maintenance_type":"Inspection",
+    "technician":"David",
+    "duration_hours":1,
+    "status":"Completed"
+  }
+]

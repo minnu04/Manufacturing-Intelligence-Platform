@@ -1,0 +1,22 @@
+{
+  "mau": {
+    "min": 1000.0,
+    "max": 1500.0
+  },
+  "revenue_per_customer": {
+    "min": 200.0,
+    "max": 300.0
+  },
+  "churn_rate": {
+    "min": 0.02,
+    "max": 0.045
+  },
+  "payment_success_rate": {
+    "min": 0.95,
+    "max": 0.999
+  },
+  "cac": {
+    "min": 40.0,
+    "max": 60.0
+  }
+}
