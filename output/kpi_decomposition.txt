@@ -1,0 +1,30 @@
+============================================================
+KPI REVENUE DECOMPOSITION REPORT
+Manufacturing Intelligence Platform (MIP)
+============================================================
+
+1. TOP-LEVEL KPI
+- Total Successful Revenue   : $75,000.30
+- Unique Customers (Paying)  : 300
+- Revenue per Customer       : $250.00
+  Formula: Total Successful Revenue / Unique Customers 
+  ($75,000.30 / 300) = $250.00
+
+2. SEGMENT-LEVEL REVENUE DECOMPOSITION
+- Enterprise Segment Revenue : $35,000.00
+- SMB Segment Revenue        : $25,000.00
+- Startup Segment Revenue    : $15,000.30
+- Sum of Segments            : $75,000.30
+- Segments Reconciled?       : True (Difference: $0.00)
+
+3. PRODUCT-LEVEL REVENUE DECOMPOSITION
+- Core Dashboard Revenue     : $32,100.00
+- Predictive Module Revenue  : $26,400.00
+- API Access Revenue         : $16,500.30
+- Sum of Products            : $75,000.30
+- Products Reconciled?       : True (Difference: $0.00)
+
+4. SUMMARY RECONCILIATION STATEMENT
+Decomposition verified successfully. Total platform revenue of $75,000.30 is
+perfectly mapped to segments (Enterprise/SMB/Startup) and products (Core/Predictive/API)
+with zero discrepancy.

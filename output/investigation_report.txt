@@ -1,0 +1,54 @@
+ROOT CAUSE INVESTIGATION REPORT
+
+1. OBSERVATION
+- What happened? A significant drop in the transaction success rate was detected.
+- When did it happen? Sunday, July 5, 2026.
+- How large was the impact? During the peak anomaly window, the overall success rate dropped to 70.67%. A total of 22 transactions failed during this window.
+
+2. TIME ANALYSIS
+- Exact anomaly date/time: 2026-07-05 from 14:00 to 15:59.
+- Success rate before (00:00 - 13:59): 96.89%
+- Success rate during (14:00 - 15:59): 70.67%
+- Success rate after  (16:00 - 23:59): 96.82%
+
+3. SEGMENT ANALYSIS
+- Payment Method Results:
+- Bank Transfer   | Success: 100.0% | Fail: 0.0% | Affected: 0
+- Credit Card     | Success: 97.3% | Fail: 2.7% | Affected: 1
+- PayPal          | Success: 0.0% | Fail: 100.0% | Affected: 21
+
+- Customer Type Results:
+- Enterprise      | Success: 73.3% | Fail: 26.7% | Affected: 4
+- SMB             | Success: 68.6% | Fail: 31.4% | Affected: 11
+- Startup         | Success: 72.0% | Fail: 28.0% | Affected: 7
+
+- Region Results:
+- Asia Pacific    | Success: 88.9% | Fail: 11.1% | Affected: 2
+- Europe          | Success: 63.6% | Fail: 36.4% | Affected: 12
+- North America   | Success: 66.7% | Fail: 33.3% | Affected: 8
+
+- Affected counts: The failures are highly concentrated in the PayPal segment, which shows a 100% failure rate (0% success rate) during the incident.
+
+4. PATTERN
+- What variable is most strongly associated with failures? payment_method = 'PayPal'
+- Dominant error message: 'PayPal Gateway Error (504 Timeout)' (represents 100% of the failures in the PayPal payment method).
+- What variables were NOT affected? Credit Card and Bank Transfer payment methods were unaffected (both maintained success rates above 95.0%). All regions, customer types, and device types were affected only proportionally to their PayPal transaction shares.
+
+5. ROOT CAUSE HYPOTHESIS
+State a clear hypothesis:
+- Hypothesis: A critical gateway outage or API service breakdown occurred at third-party payment vendor PayPal between 14:00 and 15:59 on July 5, 2026, leading to 100% processing failure rates for PayPal transactions.
+- Confidence level: HIGH
+- Supporting evidence:
+  1. Timeline alignment: The incident started exactly at 14:00 and recovered instantly at 16:00.
+  2. Failure isolation: 100% of PayPal transactions failed, while non-PayPal payment methods (Credit Cards, Bank Transfers) processed transactions at baseline success rates (>95%).
+  3. Error messages: The failures were uniquely flagged with the error message 'PayPal Gateway Error (504 Timeout)'.
+- Alternative explanations considered:
+  * Platform-wide billing API failure: Rejected because Credit Cards and Bank Transfers processed successfully.
+  * Regional DNS failure: Rejected because PayPal failures occurred globally across all regions (North America, Europe, Asia Pacific).
+  * Specific customer segment application bug: Rejected because Enterprise, SMB, and Startup accounts were all affected.
+
+6. RECOMMENDED ACTIONS
+- Action 1: Add automated failover and redundancy alerts. If a payment method success rate drops below 50% over a 10-minute window, trigger operations alerts.
+- Action 2: Implement dynamic fallback routing in the payment gateway. If PayPal times out consistently, display a user message suggesting Credit Card or Bank Transfer fallbacks.
+- Action 3: Set up a status monitor dashboard linking third-party gateway API status feeds (e.g. PayPal Developer Status) to the internal engineering telemetry.
+- Action 4: Request a post-mortem review and Service Level Agreement (SLA) credit from PayPal representatives for the 2-hour API blackout on July 5.
